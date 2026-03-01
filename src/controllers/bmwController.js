@@ -24,6 +24,20 @@ exports.getAllChassis = async (req, res) => {
   }
 };
 
+exports.getAllEngines = async (req, res) => {
+  try {
+    const r = await pool.query(
+      `select id, code, fuel_type, displacement
+       from engines
+       order by code`
+    );
+    res.json(r.rows);
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Server error" });
+  }
+};
+
 exports.getPartsByChassis = async (req, res) => {
   const { code } = req.params;
   const { engine, category, q } = req.query;
